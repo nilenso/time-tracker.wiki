@@ -53,7 +53,31 @@ ld, it should send seperate commands for both.
   in case you want to have different urls to parts of application, you can
   1. write seperate `<page>.html` for each url you want and then redirect to html.
   2. You can have urls of type `/#/<page>` which will load the index page, but
-     will still give you shareable links
+     will still give you shareable links. This is the solution which the demo
+     app condiut uses. See https://jacekschae.github.io/conduit/#/login
+
+ * An issue with the second approach is that `bidi` which the routing library we are using, doesn't with `#` prefix. Maybe we should use `secretary`.
+ * We fixed this issue was serving `index.html` on any page load through changes in nginx config.
+
+
+* If you directly go to `/sign-in` when you are already signed-in, you see nothign.
+
+* Everytime you go to a new url, all the data from teh server is fetched again.
+
+* Directly going to `/clients/` on the frontend doesn't load the list of clients
+
+## Client
+
+### db.sql
+
+Only does 3 things:
+- checks if the user has a particular role
+- get list of all clients
+- get their point of contactb
+
+* The user role query should probably be in a different place
+
+* Client creation is though HTTP post request instead of web socket as it is in case of timers
 
 
 ## Side Notes
